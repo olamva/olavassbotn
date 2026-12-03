@@ -30,18 +30,13 @@ const no = {
 		"Debugger sannsynligvis noe akkurat nå",
 		"Det funker på min maskin...",
 	],
-	nav: {
-		work: "Erfaring",
-		background: "Bakgrunn",
-		projects: "Prosjekter",
-	},
 	hero: {
 		summary:
 			"Studerer Master i Informatikk - Databaser og Søk @ NTNU Trondheim",
 		downloadCv: "Last ned CV",
 	},
 	work: {
-		title: "Arbeidserfaring",
+		title: "Erfaring",
 		items: [
 			{
 				role: "Fullstack-utvikler",
@@ -80,7 +75,7 @@ const no = {
 		],
 	},
 	background: {
-		title: "Utdanning og verv",
+		title: "Bakgrunn",
 		sections: [
 			{
 				title: "Utdanning",
@@ -171,18 +166,13 @@ const en = {
 		"Probably debugging something right now",
 		"It works on my machine...",
 	],
-	nav: {
-		work: "Work",
-		background: "Background",
-		projects: "Projects",
-	},
 	hero: {
 		summary:
 			"Currently studying a Master's in Informatics - Databases and Search @ NTNU Trondheim",
 		downloadCv: "Download CV",
 	},
 	work: {
-		title: "Work history",
+		title: "Experience",
 		items: [
 			{
 				role: "Full-stack Developer",
@@ -221,7 +211,7 @@ const en = {
 		],
 	},
 	background: {
-		title: "Education & Volunteering",
+		title: "Background",
 		sections: [
 			{
 				title: "Education",

@@ -4,6 +4,7 @@ import {
 	locales,
 	type Locale,
 } from "@/data/landingContent";
+import Button from "@/components/Button.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 export function getStaticPaths() {
@@ -24,21 +25,18 @@ const nextLocale: Locale = locale === "no" ? "en" : "no";
 		>
 			<nav class="flex items-center gap-4 text-sm text-slate-700">
 				<a href="#work" class="hover:text-slate-950">
-					{t.nav.work}
+					{t.work.title}
 				</a>
 				<a href="#background" class="hover:text-slate-950">
-					{t.nav.background}
+					{t.background.title}
 				</a>
 				<a href="#projects" class="hover:text-slate-950">
-					{t.nav.projects}
+					{t.projects.title}
 				</a>
 			</nav>
-			<a
-				href={`/${nextLocale}`}
-				class="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-900"
-			>
+			<Button href={`/${nextLocale}`} variant="outline" size="sm">
 				{nextLocale.toUpperCase()}
-			</a>
+			</Button>
 		</div>
 	</header>
 	<main class="mx-auto flex w-full max-w-5xl flex-col gap-12 px-6">
@@ -64,13 +62,9 @@ const nextLocale: Locale = locale === "no" ? "en" : "no";
 				{t.hero.summary}
 			</p>
 			<div class="mt-10 flex flex-wrap gap-3">
-				<a
-					href={`/cv/ola-vassbotn-cv-${locale}.pdf`}
-					download
-					class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
-				>
+				<Button href={`/cv/ola-vassbotn-cv-${locale}.pdf`} download>
 					{t.hero.downloadCv}
-				</a>
+				</Button>
 			</div>
 		</section>
 
@@ -78,12 +72,12 @@ const nextLocale: Locale = locale === "no" ? "en" : "no";
 			<h2 class="text-3xl font-semibold tracking-tight text-slate-950">
 				{t.work.title}
 			</h2>
-			<ol class="mt-8 space-y-10 border-l border-slate-200 pl-6">
+			<ol class="mt-8 space-y-10">
 				{
 					t.work.items.map((item) => (
-						<li class="relative">
+						<li class="relative pl-7 before:absolute before:top-3.5 before:-bottom-13.5 before:left-[5.5px] before:w-px before:bg-slate-200 last:before:hidden">
 							<span
-								class="absolute top-1.5 left-[-29.5px] size-3 rounded-full border-2 border-slate-400 bg-white"
+								class="absolute top-2 left-0 size-3 rounded-full border-2 border-slate-400 bg-white"
 								aria-hidden="true"
 							/>
 							<div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -116,11 +110,11 @@ const nextLocale: Locale = locale === "no" ? "en" : "no";
 							<h3 class="text-lg font-medium text-slate-900">
 								{section.title}
 							</h3>
-							<ol class="mt-4 space-y-4 border-l border-slate-200 pl-4">
+							<ol class="mt-4 space-y-4">
 								{section.items.map((item) => (
-									<li class="relative">
+									<li class="relative pl-5 before:absolute before:top-3 before:-bottom-7 before:left-[3.5px] before:w-px before:bg-slate-200 last:before:hidden">
 										<span
-											class="absolute top-1.5 left-[-19.5px] size-2 rounded-full bg-slate-400"
+											class="absolute top-2 left-0 size-2 rounded-full bg-slate-400"
 											aria-hidden="true"
 										/>
 										<p class="font-medium text-slate-800">
@@ -158,21 +152,32 @@ const nextLocale: Locale = locale === "no" ? "en" : "no";
 							<p class="mt-3 text-sm text-slate-600">
 								{item.stack}
 							</p>
-							<div class="mt-4 flex gap-4">
-								{[
-									[item.appLink, t.projects.appLinkLabel],
-									[item.link, t.projects.linkLabel],
-								].map(
-									([href, label]) =>
+							<div class="mt-4 flex gap-2">
+								{(
+									[
+										[
+											item.appLink,
+											t.projects.appLinkLabel,
+											"default",
+										],
+										[
+											item.link,
+											t.projects.linkLabel,
+											"outline",
+										],
+									] as const
+								).map(
+									([href, label, variant]) =>
 										href && (
-											<a
+											<Button
 												href={href}
 												target="_blank"
 												rel="noopener noreferrer"
-												class="inline-flex text-sm font-medium text-slate-900 underline-offset-2 hover:underline"
+												variant={variant}
+												size="sm"
 											>
 												{label}
-											</a>
+											</Button>
 										),
 								)}
 							</div>
