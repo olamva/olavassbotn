@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+const variants = {
+	default: "bg-slate-900 text-white shadow-xs hover:bg-slate-900/90",
+	outline: "border border-slate-200 bg-white shadow-xs hover:bg-slate-100",
+};
+
+const sizes = {
+	default: "h-9 px-4",
+	sm: "h-8 gap-1.5 px-3",
+};
+
+interface Props extends HTMLAttributes<"a"> {
+	variant?: keyof typeof variants;
+	size?: keyof typeof sizes;
+}
+
+const { variant = "default", size = "default", ...rest } = Astro.props;
+---
+
+<a
+	class:list={[
+		"inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-slate-400/50",
+		variants[variant],
+		sizes[size],
+	]}
+	{...rest}><slot /></a
+>
