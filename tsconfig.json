@@ -1,5 +1,6 @@
 {
 	"extends": "astro/tsconfigs/strict",
+	"exclude": ["dist", "scripts", "test"],
 	"compilerOptions": {
 		"paths": {
 			"@/*": ["./src/*"]
