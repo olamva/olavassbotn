@@ -1,0 +1,11 @@
+{
+  "id": "61476eef",
+  "ts": "2026-12-08T12:32:22+00:00",
+  "text": "watch_pull_request rejects number alone; needs url or repository+number although schema marks both optional",
+  "tags": [],
+  "who": "agent",
+  "model": "claude-opus-5-5",
+  "session": "2ffdac78",
+  "where": "/Users/olavassbotn/.t3/worktrees/olavassbotn/t3-a4a7defb-4aca959f27a60e0f",
+  "branch": "t3/parallel-repo-setup"
+}
